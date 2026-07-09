@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Content Manager</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="container glass-panel">
+        <header>
+            <h1>AI Content <span>Studio</span></h1>
+            <p>Generate, Review, and Publish in one seamless flow.</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <h2>1. What's the topic today?</h2>
+                <input type="text" id="topicInput" placeholder="e.g., Impact AI, New HuggingFace models..." autocomplete="off">
+                
+                <div class="sources-group">
+                    <h3>Select Sources:</h3>
+                    <div class="checkbox-container">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" value="github" class="source-cb" checked>
+                            <span class="checkmark"></span>
+                            GitHub
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" value="reddit" class="source-cb" checked>
+                            <span class="checkmark"></span>
+                            Reddit
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" value="huggingface" class="source-cb">
+                            <span class="checkmark"></span>
+                            Hugging Face
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" value="search" class="source-cb">
+                            <span class="checkmark"></span>
+                            Web Search
+                        </label>
+                    </div>
+                </div>
+
+                <button id="fetchBtn" class="primary-btn">
+                    <span class="btn-text">Generate Draft</span>
+                    <div class="spinner hidden" id="fetchSpinner"></div>
+                </button>
+            </section>
+
+            <section class="editor-section hidden" id="editorSection">
+                <h2>2. Review & Edit</h2>
+                <p class="subtitle">Modify the AI-generated draft below before publishing.</p>
+                <textarea id="draftEditor" rows="10"></textarea>
+
+                <div class="publish-group">
+                    <h3>Publish To:</h3>
+                    <div class="checkbox-container">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" value="x" class="platform-cb" checked>
+                            <span class="checkmark"></span>
+                            X (Twitter)
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" value="facebook" class="platform-cb" checked>
+                            <span class="checkmark"></span>
+                            Facebook
+                        </label>
+                    </div>
+                </div>
+
+                <button id="publishBtn" class="success-btn">
+                    <span class="btn-text">Publish Now</span>
+                    <div class="spinner hidden" id="publishSpinner"></div>
+                </button>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">Message</div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
